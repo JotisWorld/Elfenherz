@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Elfenherz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1030">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="Elfenherz/symbol-192.png">
+<link rel="apple-touch-icon" href="Elfenherz/symbol-180.png">
+<style>
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;box-sizing:border-box;background:#1b1030;color:#ffe9a8;font:bold 20px/1.45 Georgia,serif;text-align:center}
+img{width:min(62vw,280px);border-radius:28px;border:3px solid #d6a64f}
+h1{margin:0;font-size:40px;color:#ffd66b}
+a,button{box-sizing:border-box;width:min(88vw,360px);padding:17px;border-radius:999px;border:2px solid #d6a64f;font:inherit;font-size:22px;color:#ffe9a8;background:#35154e;text-decoration:none}
+button{background:#d6a64f;color:#23132e}
+p{margin:0;max-width:360px}
+</style>
+</head>
+<body>
+<img src="Elfenherz/symbol-512.png" alt="Die Elfe aus Elfenherz">
+<h1>Elfenherz</h1>
+<button id="app">Als App aufs Handy</button>
+<a href="Elfenherz/">Jetzt spielen</a>
+<p id="text" role="status"></p>
+<script>
+let frage=null;
+const knopf=document.getElementById('app'),text=document.getElementById('text');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;text.textContent=''});
+addEventListener('appinstalled',()=>{knopf.hidden=true;text.textContent='Fertig! Deine Elfe ist jetzt auf dem Handy.'});
+if(matchMedia('(display-mode: standalone)').matches)location.replace('Elfenherz/');
+knopf.onclick=async()=>{
+if(frage){const f=frage;frage=null;f.prompt();const a=await f.userChoice;text.textContent=a.outcome==='accepted'?'Einen Moment, deine Elfe kommt gleich auf dein Handy.':'Kein Problem. Lade die Seite neu, wenn du es noch einmal versuchen möchtest.';return}
+text.textContent=/iPhone|iPad/.test(navigator.userAgent)?'Tippe unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.':'Dein Handy bietet das hier gerade nicht an. Du kannst trotzdem auf „Jetzt spielen“ tippen.'};
+</script>
+</body>
+</html>
